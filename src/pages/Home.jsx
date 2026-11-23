@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
+import { trackWhatsAppClick } from "../utils/analytics";
 
 // ✅ IMAGES — Using smallest available format for each slot
 import jaipurWebp from "../assets/jaipur.webp";
@@ -130,6 +131,7 @@ export default function Home() {
   const [tripGuests, setTripGuests] = useState("Family (3–5 Guests)");
 
   const handleHeroWhatsAppQuote = () => {
+    trackWhatsAppClick("home_hero_finder", selectedTour);
     const msg = `Hi BharatMile! 👋 I want to book a Rajasthan trip:\n• *Tour:* ${selectedTour}\n• *Month:* ${travelMonth}\n• *Travellers:* ${tripGuests}\n\nPlease share the itinerary, live availability & best price!`;
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,

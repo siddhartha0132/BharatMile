@@ -67,6 +67,11 @@ const CAT_META = {
 };
 
 const ALL_BLOGS = [
+  { id: 62, title: "राजस्थान टूर पैकेज 2026–27 (हिंदी गाइड): खर्च, रूट और बेस्ट प्लान", category: "Rajasthan", img: amberFortImg, slug: "/blogs/rajasthan-tour-package-price-hindi", read: 6 },
+  { id: 63, title: "जयपुर में घूमने की 10 सबसे अच्छी जगहें (टिकट और 2 दिन का खर्च)", category: "Rajasthan", img: jaipurImg, slug: "/blogs/jaipur-ghoomne-ki-jagah-hindi", read: 5 },
+  { id: 64, title: "जैसलमेर डेजर्ट सफारी और सम सैंड ड्यून्स कैंप प्राइस 2026–27 (हिंदी)", category: "Rajasthan", img: id5, slug: "/blogs/jaisalmer-desert-safari-price-hindi", read: 5 },
+  { id: 65, title: "उदयपुर टूर गाइड 2026–27 (हिंदी): झीलें, महल और 3 दिन का खर्च", category: "Rajasthan", img: id4, slug: "/blogs/udaipur-tour-guide-hindi", read: 5 },
+  { id: 66, title: "पुष्कर मेला और ब्रह्मा मंदिर यात्रा गाइड (जयपुर से दूरी और कैब)", category: "Rajasthan", img: amberFortImg, slug: "/blogs/pushkar-mela-tour-hindi", read: 5 },
   { id: 60, title: "Pushkar Camel Fair 2026 (Nov 17–24): Dates, Tent Stay, Cab & Tour Guide", category: "Rajasthan", img: amberFortImg, slug: "/blogs/pushkar-camel-fair-2026-guide-dates-stay", read: 6 },
   { id: 61, title: "Christmas & New Year in Rajasthan 2026–27: Best Places, Festivals & Packages", category: "Rajasthan", img: id5, slug: "/blogs/christmas-new-year-rajasthan-2026-27-packages", read: 7 },
   { id: 58, title: "Rajasthan in November & December 2026: Best Places, Weather & 5–7 Day Itinerary", category: "Rajasthan", img: amberFortImg, slug: "/blogs/rajasthan-in-november-december-itinerary", read: 8 },

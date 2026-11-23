@@ -7,10 +7,10 @@ const WHATSAPP_NUMBER = "919636974688";
 
 const navLinks = [
   { to: "/", label: "Home", title: "Go to BharatMile Home Page" },
-  { to: "/rajasthan-tour-packages", label: "Rajasthan Packages", title: "Book Rajasthan Winter Tour Packages" },
-  { to: "/ranthambore-safari-tours", label: "Ranthambore Safari", title: "Book Ranthambore Tiger Safari Tours" },
-  { to: "/jaipur-sightseeing-packages", label: "Jaipur Tours", title: "Book Jaipur Sightseeing Packages" },
-  { to: "/city", label: "Destinations", title: "Explore Rajasthan Cities" },
+  { to: "/rajasthan-tour-packages", label: "Packages", title: "Book Rajasthan Winter Tour Packages" },
+  { to: "/ranthambore-safari-tours", label: "Ranthambore", title: "Book Ranthambore Tiger Safari Tours" },
+  { to: "/routes", label: "Cab Fares", title: "Rajasthan Intercity Cab Fares & Distances" },
+  { to: "/tools/rajasthan-trip-cost-calculator", label: "Budget Tool", title: "Free Rajasthan Trip Cost Calculator" },
   { to: "/blogs", label: "Blogs", title: "Read our Travel Blogs" },
   { to: "/contact", label: "Contact", title: "Contact BharatMile Team" },
 ];

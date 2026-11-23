@@ -114,9 +114,9 @@ const files = sourceFiles();
 const priority = (p) =>
   p === "/"
     ? "1.0"
-    : /^\/(rajasthan-tour-packages|ranthambore-safari-tours|jaipur-sightseeing-packages)$/.test(p)
+    : /^\/(rajasthan-tour-packages|ranthambore-safari-tours|jaipur-sightseeing-packages|routes|packages|tools\/.+)$/.test(p)
       ? "0.9"
-      : p === "/city" || p.startsWith("/city/")
+      : p === "/city" || p.startsWith("/city/") || p.startsWith("/routes/") || p.startsWith("/packages/")
         ? "0.8"
         : "0.7";
 const urls = entry.routes

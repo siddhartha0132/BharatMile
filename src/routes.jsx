@@ -1,6 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- route table, not a component module */
 import { lazy } from "react";
 import Home from "./pages/Home";
+import { ROUTES_DATA } from "./data/routesData";
+import { ORIGIN_PACKAGES } from "./data/originPackagesData";
 
 // Lazy page that can be preloaded before the first render. Once loaded it
 // renders synchronously, so prerendered HTML is never replaced by a
@@ -13,6 +15,15 @@ function page(factory) {
   Page.preload = load;
   return Page;
 }
+
+function boundPage(PageComponent, boundProps) {
+  const Bound = (props) => <PageComponent {...boundProps} {...props} />;
+  Bound.preload = PageComponent.preload;
+  return Bound;
+}
+
+const RouteDetailPage = page(() => import("./pages/RouteDetailPage"));
+const OriginPackagePage = page(() => import("./pages/OriginPackagePage"));
 
 // topic ("safari" | "jaipur" | "rajasthan" | "india") picks the money page a
 // blog's booking CTA promotes and which guides appear under "Related guides".
@@ -28,10 +39,28 @@ export const routes = [
   route("/contact", () => import("./pages/Contact")),
   route("/privacy-policy", () => import("./pages/PrivacyPolicy")),
 
-  // Money pages
+  // Money pages & Programmatic Hubs / Tools
   route("/rajasthan-tour-packages", () => import("./pages/RajasthanTourPackages"), "rajasthan"),
   route("/ranthambore-safari-tours", () => import("./pages/RanthambhoreSafariTours"), "safari"),
   route("/jaipur-sightseeing-packages", () => import("./pages/JaipurSightseeingPackages"), "jaipur"),
+  route("/routes", () => import("./pages/RoutesHub"), "rajasthan"),
+  route("/packages", () => import("./pages/PackagesHub"), "rajasthan"),
+  route("/tools/rajasthan-trip-cost-calculator", () => import("./pages/TripCostCalculator"), "rajasthan"),
+  route("/tools/ranthambore-zone-finder", () => import("./pages/RanthamboreZoneFinder"), "safari"),
+
+  // Programmatic Intercity Cab & Distance Routes (60+ pages)
+  ...ROUTES_DATA.map((r) => ({
+    path: `/routes/${r.slug}`,
+    Component: boundPage(RouteDetailPage, { routeSlug: r.slug }),
+    topic: "rajasthan",
+  })),
+
+  // Programmatic Origin-City Tour Packages (30+ pages)
+  ...ORIGIN_PACKAGES.map((p) => ({
+    path: `/packages/${p.slug}`,
+    Component: boundPage(OriginPackagePage, { packageSlug: p.slug }),
+    topic: "rajasthan",
+  })),
 
   // Cities
   route("/city/jaipur", () => import("./citys/Jaipur.jsx"), "jaipur"),
@@ -44,6 +73,11 @@ export const routes = [
   route("/city/ranchi", () => import("./citys/Ranchi"), "india"),
 
   // Ranthambore, Jaipur & Rajasthan blogs
+  blog("/blogs/rajasthan-tour-package-price-hindi", () => import("./blogs/RajasthanTourHindi"), "rajasthan", "राजस्थान टूर पैकेज 2026–27 (हिंदी गाइड)"),
+  blog("/blogs/jaipur-ghoomne-ki-jagah-hindi", () => import("./blogs/JaipurGhoomneKiJagahHindi"), "jaipur", "जयपुर में घूमने की 10 जगहें (हिंदी)"),
+  blog("/blogs/jaisalmer-desert-safari-price-hindi", () => import("./blogs/JaisalmerDesertSafariHindi"), "rajasthan", "जैसलमेर डेजर्ट सफारी प्राइस 2026–27 (हिंदी)"),
+  blog("/blogs/udaipur-tour-guide-hindi", () => import("./blogs/UdaipurTourGuideHindi"), "rajasthan", "उदयपुर टूर गाइड 2026–27 (हिंदी)"),
+  blog("/blogs/pushkar-mela-tour-hindi", () => import("./blogs/PushkarMelaHindi"), "rajasthan", "पुष्कर मेला और ब्रह्मा मंदिर गाइड (हिंदी)"),
   blog("/blogs/pushkar-camel-fair-2026-guide-dates-stay", () => import("./blogs/PushkarFair2026Guide"), "rajasthan", "Pushkar Camel Fair 2026 (Nov 17–24) Guide"),
   blog("/blogs/christmas-new-year-rajasthan-2026-27-packages", () => import("./blogs/ChristmasNewYearRajasthan"), "rajasthan", "Christmas & New Year in Rajasthan 2026–27"),
   blog("/blogs/rajasthan-in-november-december-itinerary", () => import("./blogs/RajasthanNovDecItinerary"), "rajasthan", "Rajasthan in Nov & Dec: 5–7 Day Itinerary"),

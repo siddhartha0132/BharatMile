@@ -6,8 +6,10 @@ const WHATSAPP_NUMBER = "919636974688";
 export default function Footer() {
   const quickLinks = [
     { to: "/", label: "Home" },
-    { to: "/about", label: "About Us" },
-    { to: "/city", label: "Destinations" },
+    { to: "/routes", label: "Intercity Cab Fares (60+)" },
+    { to: "/packages", label: "Tours by Departure City" },
+    { to: "/tools/rajasthan-trip-cost-calculator", label: "Trip Budget Calculator" },
+    { to: "/tools/ranthambore-zone-finder", label: "Ranthambore Zone Finder" },
     { to: "/blogs", label: "Travel Blogs" },
     { to: "/contact", label: "Contact" },
   ];

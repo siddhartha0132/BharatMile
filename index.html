@@ -102,33 +102,37 @@
 
     <!-- CSS handled by Vite bundle — no manual preload needed -->
 
-    <!-- 🟢 Google Analytics — deferred until AFTER page is fully interactive -->
-    <!-- GTM was blocking 193ms of main thread. Now loads after 8s or first idle, whichever is later -->
+    <!-- 🟢 Google Analytics — loads on first user interaction OR 2.5s after load (protects LCP while capturing real users & SPA pageviews) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-30H4H9PKXX', { send_page_view: false });
 
-      function loadGTM() {
-        const s = document.createElement('script');
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-30H4H9PKXX';
-        s.async = true;
-        s.defer = true;
-        document.head.appendChild(s);
-        gtag('js', new Date());
-        gtag('config', 'G-30H4H9PKXX', { send_page_view: true });
-      }
-
-      // Load GTM only after:
-      // 1. Page is fully loaded (load event)
-      // 2. AND at least 5 seconds have passed (protects LCP + TBT)
-      // This removes GTM from the critical rendering path entirely
-      if (document.readyState === 'complete') {
-        setTimeout(loadGTM, 5000);
-      } else {
-        window.addEventListener('load', function() {
-          setTimeout(loadGTM, 5000);
-        }, { once: true });
-      }
+      (function () {
+        var loaded = false;
+        function loadGTM() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-30H4H9PKXX';
+          s.async = true;
+          document.head.appendChild(s);
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+            window.removeEventListener(ev, loadGTM);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadGTM, { once: true, passive: true });
+        });
+        if (document.readyState === 'complete') {
+          setTimeout(loadGTM, 2500);
+        } else {
+          window.addEventListener('load', function () {
+            setTimeout(loadGTM, 2500);
+          }, { once: true });
+        }
+      })();
     </script>
 
     <!-- ✅ Schema Markup — TravelAgency -->
