@@ -73,6 +73,42 @@ const CITY_ROUTE_MAP = [
   ["Ahmedabad", "Mount Abu", 225, "4 – 4.5 hrs", "NH27 via Mehsana, Palanpur & Abu Road", "Mehsana, Palanpur, Ambaji detour", "Easy 4-hour escape from Ahmedabad to Mount Abu."],
   ["Ahmedabad", "Jaisalmer", 545, "9.5 – 10 hrs", "NH68 via Patan, Sanchore & Barmer", "Rani ki Vav (Patan), Barmer", "Direct desert corridor from Gujarat to Jaisalmer camps."],
   ["Bikaner", "Jaipur", 335, "5.5 – 6 hrs", "NH11 & NH52 via Fatehpur & Sikar", "Fatehpur Shekhawati, Sikar", "Smooth highway back to Jaipur Airport/Station."],
+
+  // ── HIMACHAL PRADESH ROUTES (SHIMLA, MANALI, KASOL, DALHOUSIE) ─────────────
+  ["Delhi", "Shimla", 345, "7 – 7.5 hrs", "NH44 & NH5 via Ambala, Chandigarh & Solan", "Murthal Dhabas, Timber Trail Parwanoo", "Leave Delhi by 5:30 AM to cross Chandigarh smoothly and reach Shimla Mall Road by afternoon."],
+  ["Delhi", "Manali", 535, "11 – 12 hrs", "NH44 & NH154 via Chandigarh, Bilaspur & Mandi", "Murthal, Kiratpur Sahib, Pandoh Dam, Kullu", "New Kiratpur–Nerchowk four-lane expressway cuts Manali travel time by 2+ hours."],
+  ["Chandigarh", "Shimla", 115, "3 – 3.5 hrs", "NH5 (Himalayan Expressway) via Pinjore & Solan", "Timber Trail, Barog Pine View", "Shortest, smoothest mountain drive to Shimla & Kufri."],
+  ["Chandigarh", "Manali", 290, "6.5 – 7.5 hrs", "NH205 & NH154 via Kiratpur, Bilaspur, Mandi & Kullu", "Sundernagar Lake, Pandoh Dam, Kullu Shawl Market", "Fastest hill gateway for flights arriving at Chandigarh Airport (IXC)."],
+  ["Shimla", "Manali", 250, "7 – 7.5 hrs", "NH205 & NH154 via Bilaspur, Sundernagar & Kullu", "Sundernagar Lake, Pandoh Dam, Hanogi Mata Temple", "Classic Himachal sightseeing transfer connecting Shimla and Manali."],
+  ["Chandigarh", "Dharamshala", 240, "5 – 5.5 hrs", "NH503 via Una & Kangra", "Anandpur Sahib, Chintpurni / Kangra Devi", "Scenic smooth drive straight to McLeodGanj & Dharamshala."],
+  ["Chandigarh", "Dalhousie", 315, "6.5 – 7 hrs", "NH503 & NH154 via Hoshiarpur & Pathankot", "Pathankot Midway, Dunera Hills", "Ideal private SUV drive to Dalhousie and Khajjiar."],
+  ["Delhi", "Kasol", 515, "10.5 – 11.5 hrs", "NH44 & NH154 via Chandigarh, Mandi & Bhuntar", "Murthal, Bilaspur, Bhuntar Parvati Valley", "Overnight or early-morning cab to Kasol cafes & Manikaran Sahib."],
+  ["Jaipur", "Shimla", 620, "10.5 – 11.5 hrs", "NH152D (Trans-Haryana) & NH5 via Ambala & Solan", "Ambala, Pinjore, Solan", "Smooth expressway route from Jaipur to Himachal hills."],
+  ["Jaipur", "Manali", 805, "14 – 15 hrs", "NH152D & NH154 via Chandigarh, Bilaspur & Kullu", "Chandigarh, Mandi, Kullu", "Best done with an Ertiga, Innova Crysta, or 12-Seater Tempo Traveller."],
+
+  // ── UTTARAKHAND ROUTES (NAINITAL, MUSSOORIE, RISHIKESH, CORBETT, AULI) ─────
+  ["Delhi", "Nainital", 300, "6.5 – 7 hrs", "NH9 via Hapur, Moradabad, Rampur & Haldwani", "Gajraula Food Plaza, Haldwani Foothills", "Depart early morning for Naini Lake boating & Kainchi Dham darshan."],
+  ["Delhi", "Mussoorie", 285, "6 – 6.5 hrs", "NH334 via Meerut, Roorkee & Dehradun", "Cheetal Grand Khatauli, Dehradun", "Weekend favourite drive to Mall Road, Kempty Falls & Dhanaulti."],
+  ["Delhi", "Rishikesh", 240, "5 – 5.5 hrs", "NH334 via Meerut, Muzaffarnagar & Haridwar", "Khatauli Midway, Har Ki Pauri Haridwar", "Arrive by 4:30 PM to catch Triveni Ghat or Parmarth Niketan Ganga Aarti."],
+  ["Delhi", "Haridwar", 220, "4.5 – 5 hrs", "NH334 (Delhi–Haridwar Highway)", "Meerut Bypass, Khatauli", "Smooth 6-lane highway ideal for same-day or weekend pilgrimage."],
+  ["Delhi", "Jim Corbett", 245, "5 – 5.5 hrs", "NH9 via Hapur, Gajraula, Moradabad & Ramnagar", "Gajraula Midway, Kashipur", "Direct drop to Dhikuli / Ramnagar jungle resorts before afternoon safari."],
+  ["Delhi", "Auli", 500, "12 – 13 hrs", "NH334 & NH7 via Haridwar, Rishikesh, Devprayag & Joshimath", "Rishikesh, Devprayag Sangam, Rudraprayag", "Recommended with a 1-night Rishikesh/Joshimath stop in an Innova/SUV."],
+  ["Dehradun", "Mussoorie", 35, "1.5 hrs", "Mussoorie Road via Rajpur", "Malsi Deer Park, Bhatta Falls", "Quick winding hill transfer from Dehradun Airport (DED) or Station."],
+  ["Dehradun", "Rishikesh", 45, "1 – 1.5 hrs", "NH7 via Doiwala & Jolly Grant", "Jolly Grant Airport, Laxman Jhula", "Direct 45-minute transfer from Jolly Grant Airport to Rishikesh camps."],
+  ["Dehradun", "Auli", 295, "8.5 – 9.5 hrs", "NH7 via Rishikesh, Devprayag, Srinagar & Joshimath", "Devprayag Confluence, Rudraprayag, Karnaprayag", "Most convenient airport-to-ski-resort drive in Uttarakhand."],
+  ["Jaipur", "Haridwar", 515, "8.5 – 9 hrs", "NE4 / NH48 & NH334 via Delhi bypass & Meerut", "Behror, Meerut Bypass, Khatauli", "Direct family AC cab for Haridwar & Rishikesh Ganga Snan."],
+  ["Jaipur", "Rishikesh", 535, "9 – 9.5 hrs", "NE4 & NH334 via Gurugram, Meerut & Haridwar", "Manesar, Khatauli, Haridwar", "Popular weekend rafting & spiritual group cab from Jaipur."],
+
+  // ── GUJARAT ROUTES (RANN OF KUTCH, DWARKA, SOMNATH, GIR, STATUE OF UNITY) ──
+  ["Ahmedabad", "Dwarka", 440, "8 – 8.5 hrs", "NH47 & NH947 via Rajkot & Jamnagar", "Limbdi, Rajkot Midway, Jamnagar", "Smooth 4-lane highway for Dwarkadhish & Nageshwar Jyotirlinga darshan."],
+  ["Ahmedabad", "Somnath", 410, "7.5 – 8 hrs", "NH47 & NH51 via Rajkot, Jetpur & Junagadh", "Limbdi, Rajkot, Virpur Jalaram Temple", "Combine Somnath Jyotirlinga with Sasan Gir Asiatic Lion Safari."],
+  ["Ahmedabad", "Statue of Unity", 200, "3.5 – 4 hrs", "NE1 (Ahmedabad–Vadodara Expressway) & SH11 via Dabhoi", "Vadodara Expressway Plaza, Dabhoi", "Easy same-day or overnight trip to Kevadia & Sardar Sarovar Dam."],
+  ["Ahmedabad", "Bhuj", 335, "6 – 6.5 hrs", "NH947 & NH27 via Viramgam, Dhrangadhra & Samakhiali", "Dhrangadhra, Samakhiali Midway", "Main gateway drive to Rann Utsav White Desert Tent City (Dhordo)."],
+  ["Ahmedabad", "Gir National Park", 365, "7 – 7.5 hrs", "NH47 & NH51 via Rajkot & Junagadh to Sasan Gir", "Rajkot, Gondal, Junagadh", "Direct drop to Sasan Gir resorts for morning/afternoon lion safari."],
+  ["Rajkot", "Dwarka", 225, "4 – 4.5 hrs", "NH947 via Jamnagar & Khambhalia", "Jamnagar, Khambhalia", "Fastest airport/rail gateway to Dwarka & Bet Dwarka."],
+  ["Rajkot", "Somnath", 195, "3.5 – 4 hrs", "NH51 via Gondal, Virpur & Junagadh", "Virpur Temple, Junagadh", "Half-day coastal drive to Somnath Temple & Triveni Sangam."],
+  ["Surat", "Statue of Unity", 155, "3 – 3.5 hrs", "NH48 & SH64 via Bharuch & Rajpipla", "Ankleshwar, Rajpipla", "Most popular weekend family cab route from South Gujarat."],
+  ["Vadodara", "Statue of Unity", 90, "1.5 – 2 hrs", "SH11 via Dabhoi", "Dabhoi Heritage Gate", "Closest city & airport transfer to Kevadia Statue of Unity."],
 ];
 
 const slugify = (s) =>

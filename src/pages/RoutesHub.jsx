@@ -29,19 +29,19 @@ export default function RoutesHub() {
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-6 py-10 text-gray-800">
       <Helmet>
-        <title>Rajasthan Outstation Cab Fares &amp; Intercity Road Distances (60+ Routes) | BharatMile</title>
+        <title>90+ India Outstation Cab Fares — Rajasthan, Shimla/Manali, Uttarakhand &amp; Gujarat | BharatMile</title>
         <meta
           name="description"
-          content="Check live AC cab fares, road distances & drive times across 60+ Rajasthan routes: Jaipur, Delhi, Ranthambore, Udaipur, Jodhpur, Jaisalmer, Pushkar, Mount Abu & Khatu Shyam Ji."
+          content="Check live AC cab fares, road distances & drive times across 90+ routes in Rajasthan, Himachal (Shimla, Manali), Uttarakhand (Nainital, Mussoorie, Rishikesh, Auli) & Gujarat (Dwarka, Somnath, Rann of Kutch)."
         />
       </Helmet>
 
       <header className="mb-8">
         <span className="text-xs font-bold uppercase tracking-widest text-[#a8523b]">
-          Rajasthan &amp; North India Taxi Directory
+          Rajasthan • Himachal • Uttarakhand • Gujarat Taxi Directory
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-1">
-          Rajasthan Intercity Cab Fares &amp; Distance Guide ({ROUTES_DATA.length} Routes)
+          Outstation Intercity Cab Fares &amp; Distance Guide ({ROUTES_DATA.length} Routes)
         </h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
           Compare transparent one-way &amp; round-trip fares for Dzire Sedan, Ertiga SUV, Innova Crysta &amp; Tempo

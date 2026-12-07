@@ -6,8 +6,8 @@ const WHATSAPP_NUMBER = "919636974688";
 export default function Footer() {
   const quickLinks = [
     { to: "/", label: "Home" },
-    { to: "/routes", label: "Intercity Cab Fares (60+)" },
-    { to: "/packages", label: "Tours by Departure City" },
+    { to: "/packages", label: "All 175+ India Packages" },
+    { to: "/routes", label: "Intercity Cab Fares (90+)" },
     { to: "/tools/rajasthan-trip-cost-calculator", label: "Trip Budget Calculator" },
     { to: "/tools/ranthambore-zone-finder", label: "Ranthambore Zone Finder" },
     { to: "/blogs", label: "Travel Blogs" },
@@ -16,12 +16,11 @@ export default function Footer() {
 
   const destinations = [
     { to: "/rajasthan-tour-packages", label: "Rajasthan Winter Packages" },
+    { to: "/packages/shimla-manali-snowfall-6-day-tour-from-delhi", label: "Shimla & Manali Snowfall" },
+    { to: "/packages/nainital-kainchi-dham-jim-corbett-4-day-tour-from-delhi", label: "Nainital, Corbett & Auli" },
+    { to: "/packages/rann-of-kutch-rann-utsav-3-day-tour-from-ahmedabad", label: "Gujarat Rann Utsav & Gir" },
     { to: "/ranthambore-safari-tours", label: "Ranthambore Safari Tours" },
     { to: "/jaipur-sightseeing-packages", label: "Jaipur Sightseeing Packages" },
-    { to: "/city/jaisalmer", label: "Jaisalmer Desert Safari" },
-    { to: "/city/udaipur", label: "Udaipur Lake Tours" },
-    { to: "/city/jodhpur", label: "Jodhpur Blue City" },
-    { to: "/blogs/ranthambore-safari-price-2026", label: "Safari Price 2026–27" },
   ];
 
   const socials = [

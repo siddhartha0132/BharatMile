@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
-import { MapPin, Clock, Phone, CheckCircle, ArrowRight, Train, ShieldCheck } from "lucide-react";
+import { MapPin, Clock, Phone, CheckCircle, ArrowRight, Train, ShieldCheck, Users } from "lucide-react";
 import { ORIGIN_PACKAGES, ORIGIN_PACKAGES_BY_SLUG } from "../data/originPackagesData";
-import { trackWhatsAppClick } from "../utils/analytics";
+import { trackWhatsAppClick, trackToolUsage } from "../utils/analytics";
 import NotFound from "./NotFound";
 
 const WHATSAPP = "919636974688";
@@ -14,6 +14,7 @@ export default function OriginPackagePage({ packageSlug }) {
   const pkg = ORIGIN_PACKAGES_BY_SLUG[slug];
 
   const [tier, setTier] = useState("standard");
+  const [guests, setGuests] = useState(4);
 
   if (!pkg) return <NotFound />;
 
@@ -23,33 +24,37 @@ export default function OriginPackagePage({ packageSlug }) {
     luxury: { label: "5★ Royal Palace & Premium Resorts", price: pkg.luxuryPrice },
   };
   const activeTier = tiers[tier];
+  // Small group discount for 6+ guests
+  const effectivePerPerson = guests >= 6 ? Math.round((activeTier.price * 0.92) / 50) * 50 : activeTier.price;
+  const totalGroupPrice = effectivePerPerson * guests;
 
-  const sameOrigin = ORIGIN_PACKAGES.filter((p) => p.origin === pkg.origin && p.slug !== pkg.slug);
+  const sameOrigin = ORIGIN_PACKAGES.filter((p) => p.origin === pkg.origin && p.slug !== pkg.slug).slice(0, 6);
   const otherOrigins = ORIGIN_PACKAGES.filter(
     (p) => p.templateKey === pkg.templateKey && p.origin !== pkg.origin
   ).slice(0, 6);
+  const stateName = pkg.state || "Rajasthan";
 
   const pageTitle = `${pkg.title} (2026–27) — Price ₹${pkg.basePrice.toLocaleString("en-IN")}, Itinerary & Cab | BharatMile`;
-  const pageDesc = `Book ${pkg.fullName} starting at ₹${pkg.basePrice.toLocaleString("en-IN")}/person (${pkg.duration}). Includes verified hotels, private AC cab, sightseeing & instant WhatsApp support from Jaipur.`;
+  const pageDesc = `Book ${pkg.fullName} starting at ₹${pkg.basePrice.toLocaleString("en-IN")}/person (${pkg.duration}). Includes verified hotels, private AC cab, sightseeing & instant WhatsApp support.`;
 
   const faqs = [
     {
       q: `How much does a ${pkg.title} cost?`,
-      a: `Our ${pkg.title} starts at ₹${pkg.basePrice.toLocaleString("en-IN")} per person for verified 3★ stays, ₹${pkg.heritagePrice.toLocaleString("en-IN")} for 4★ heritage stays, and ₹${pkg.luxuryPrice.toLocaleString("en-IN")} for 5★ luxury properties (includes private AC cab, hotel with breakfast & sightseeing).`,
+      a: `Our ${pkg.title} starts at ₹${pkg.basePrice.toLocaleString("en-IN")} per person for verified 3★ stays, ₹${pkg.heritagePrice.toLocaleString("en-IN")} for 4★ heritage/boutique stays, and ₹${pkg.luxuryPrice.toLocaleString("en-IN")} for 5★ luxury resorts (includes private cab, hotel with breakfast & sightseeing). Groups of 6+ get extra group savings.`,
     },
     {
-      q: `How do travellers reach Rajasthan from ${pkg.origin}?`,
+      q: `How do travellers reach ${stateName} from ${pkg.origin}?`,
       a: pkg.connectivity,
     },
     {
       q: `Can we customize the ${pkg.duration} itinerary from ${pkg.origin}?`,
-      a: `Yes — every BharatMile package is 100% customizable. You can add Ranthambore tiger safari permits, Jaisalmer desert camps, or adjust days and hotel categories directly on WhatsApp.`,
+      a: `Yes — every BharatMile ${stateName} package is 100% customizable. You can add safaris, snow activities, extra nights, or upgrade hotel categories directly on WhatsApp.`,
     },
   ];
 
   const handleBook = () => {
-    trackWhatsAppClick("origin_package_cta", `${pkg.slug}:${tier}`);
-    const msg = `Hi BharatMile! 👑 I want to book *${pkg.title}*:\n• *Duration:* ${pkg.duration}\n• *Stay Category:* ${activeTier.label} (from ₹${activeTier.price.toLocaleString("en-IN")}/person)\n• *Travel Month / Dates:* __\n• *Guests:* __\n\nPlease share detailed itinerary & best price!`;
+    trackWhatsAppClick("origin_package_cta", `${pkg.slug}:${tier}:${guests}pax`);
+    const msg = `Hi BharatMile! 👑 I want to book *${pkg.title}*:\n• *Duration:* ${pkg.duration}\n• *Stay Category:* ${activeTier.label}\n• *Travellers:* ${guests} Guests\n• *Estimated Price:* ₹${effectivePerPerson.toLocaleString("en-IN")}/person (Total ~₹${totalGroupPrice.toLocaleString("en-IN")})\n• *Travel Month / Dates:* __\n\nPlease share detailed itinerary & best price!`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
   };
 
@@ -94,12 +99,12 @@ export default function OriginPackagePage({ packageSlug }) {
 
       <header className="rounded-2xl bg-[#1c1c1e] text-white p-6 sm:p-8 mb-8">
         <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e8c56b] mb-2">
-          Peak Winter 2026–27 • Verified Local Jaipur Operator
+          {stateName} • {pkg.badge || "Peak Winter 2026–27"}
         </span>
         <h1 className="text-2xl sm:text-4xl font-bold leading-tight">{pkg.fullName}</h1>
         <p className="mt-3 text-gray-200 text-sm sm:text-base max-w-2xl">
-          Seamless end-to-end Rajasthan holiday planned for travellers from <strong>{pkg.origin}</strong> — verified
-          hotels, private AC cab, daily breakfast, and 24×7 WhatsApp support.
+          Seamless end-to-end {stateName} holiday planned for travellers from <strong>{pkg.origin}</strong> — verified
+          hotels, private AC/hill cab, daily breakfast, and 24×7 WhatsApp support.
         </p>
 
         <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
@@ -118,15 +123,19 @@ export default function OriginPackagePage({ packageSlug }) {
         </div>
       </header>
 
-      {/* Tier Selector & Instant WhatsApp Booking */}
+      {/* Tier + Group Size Selector & Instant WhatsApp Booking */}
       <section className="rounded-2xl border border-[#e5d9c8] bg-[#faf6f0] p-5 sm:p-7 mb-8">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Choose Stay Category &amp; Get Instant Quote</h2>
-        <div className="grid sm:grid-cols-3 gap-3 mb-5">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Customize Stay &amp; Group Size for Instant Quote</h2>
+
+        <div className="grid sm:grid-cols-3 gap-3 mb-4">
           {Object.entries(tiers).map(([key, item]) => (
             <button
               key={key}
               type="button"
-              onClick={() => setTier(key)}
+              onClick={() => {
+                setTier(key);
+                trackToolUsage("package_tier_select", `${pkg.slug}:${key}`);
+              }}
               className={`text-left p-4 rounded-xl border cursor-pointer transition ${
                 tier === key
                   ? "bg-white border-[#a8523b] ring-2 ring-[#a8523b]/20"
@@ -142,10 +151,43 @@ export default function OriginPackagePage({ packageSlug }) {
           ))}
         </div>
 
+        <div className="mb-5">
+          <div className="text-xs font-bold uppercase tracking-wider text-gray-700 mb-2 flex items-center gap-1.5">
+            <Users size={14} className="text-[#a8523b]" /> Select Travellers (6+ Guests Save 8%)
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[2, 4, 6, 8, 12].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => {
+                  setGuests(n);
+                  trackToolUsage("package_guests_select", `${pkg.slug}:${n}`);
+                }}
+                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border cursor-pointer transition ${
+                  guests === n
+                    ? "bg-[#a8523b] text-white border-[#a8523b]"
+                    : "bg-white text-gray-800 border-gray-300 hover:border-[#a8523b]"
+                }`}
+              >
+                {n === 2 ? "2 (Couple)" : n === 12 ? "12+ (Group)" : `${n} Guests`}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-green-200 rounded-xl p-4 sm:p-5">
           <div>
-            <div className="text-xs font-semibold text-gray-600">Includes Private AC Cab + Hotels + Breakfast + Sightseeing</div>
-            <div className="text-lg font-bold text-gray-900 mt-0.5">{activeTier.label}</div>
+            <div className="text-xs font-semibold text-gray-600">
+              {activeTier.label} • {guests} Guests (Private AC Cab + Hotels + Breakfast)
+            </div>
+            <div className="text-2xl font-extrabold text-gray-900 mt-0.5">
+              ₹{effectivePerPerson.toLocaleString("en-IN")}
+              <span className="text-xs font-normal text-gray-600"> /person</span>{" "}
+              <span className="text-sm font-semibold text-[#15803d]">
+                (Total ~₹{totalGroupPrice.toLocaleString("en-IN")})
+              </span>
+            </div>
           </div>
           <button
             type="button"
@@ -199,7 +241,7 @@ export default function OriginPackagePage({ packageSlug }) {
 
       {/* Cross-links */}
       <section className="rounded-2xl bg-gray-50 border border-gray-200 p-6">
-        <h2 className="text-lg font-bold text-gray-900 mb-3">More Rajasthan Tours from {pkg.origin} &amp; Other Cities</h2>
+        <h2 className="text-lg font-bold text-gray-900 mb-3">More {stateName} &amp; India Tours from {pkg.origin}</h2>
         <div className="grid sm:grid-cols-2 gap-2.5 text-sm">
           {sameOrigin.map((p) => (
             <Link
@@ -226,4 +268,3 @@ export default function OriginPackagePage({ packageSlug }) {
     </div>
   );
 }
-

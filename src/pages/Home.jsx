@@ -79,9 +79,24 @@ const HERO_SEARCH_OPTIONS = [
     route: "/city/jodhpur",
   },
   {
-    value: "Rajasthan Private AC Cab / Tempo Traveller",
-    label: "Rajasthan Private AC Cab / Tempo Traveller Hire",
-    route: "/rajasthan-tour-packages",
+    value: "Shimla, Kufri & Manali Snowfall 6-Day Package (₹12,999)",
+    label: "Shimla, Kufri & Manali Snowfall 6D Package (₹12,999)",
+    route: "/packages/shimla-manali-snowfall-6-day-tour-from-delhi",
+  },
+  {
+    value: "Uttarakhand Nainital, Mussoorie, Corbett & Auli Winter Tour",
+    label: "Uttarakhand (Nainital • Corbett • Mussoorie • Auli) Tour",
+    route: "/packages/nainital-kainchi-dham-jim-corbett-4-day-tour-from-delhi",
+  },
+  {
+    value: "Gujarat Rann Utsav, Gir Lion Safari & Dwarka–Somnath Tour",
+    label: "Gujarat Rann Utsav, Gir Safari & Dwarka–Somnath (₹11,999)",
+    route: "/packages/rann-of-kutch-rann-utsav-3-day-tour-from-ahmedabad",
+  },
+  {
+    value: "Rajasthan / Himachal / Uttarakhand / Gujarat Private AC Cab",
+    label: "Private AC Cab / Tempo Traveller (90+ Intercity Routes)",
+    route: "/routes",
   },
 ];
 
